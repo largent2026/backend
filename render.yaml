@@ -1,0 +1,18 @@
+# Render.com - Backend API (Web Service)
+# Doc: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: dyson-ecom-api
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_VERSION
+        value: v1
+      # À définir dans le dashboard Render (Environment) :
+      # MONGODB_URI, FRONTEND_URL, JWT_SECRET, JWT_REFRESH_SECRET, etc.
+      # Ne pas mettre de secrets dans ce fichier.
